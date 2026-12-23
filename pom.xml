@@ -12,13 +12,14 @@
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <suiteFile>testng.xml</suiteFile>
+    <playwright.version>1.66.1</playwright.version>
   </properties>
 
   <dependencies>
     <dependency>
       <groupId>com.microsoft.playwright</groupId>
       <artifactId>playwright</artifactId>
-      <version>1.49.0</version>
+      <version>${playwright.version}</version>
     </dependency>
     <dependency>
       <groupId>org.testng</groupId>
@@ -64,6 +65,14 @@
         </suiteXmlFiles>
       </configuration>
     </plugin>
+    <plugin>
+      <groupId>org.codehaus.mojo</groupId>
+      <artifactId>exec-maven-plugin</artifactId>
+      <version>3.5.0</version>
+      <configuration>
+        <classpathScope>test</classpathScope>
+      </configuration>
+    </plugin>
   </plugins>
-</build>
+  </build>
 </project>
