@@ -6,8 +6,8 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    - cron: '30 20 * * *'      # nightly, 02:00 IST
-  workflow_dispatch:           # manual run with options
+    - cron: '30 20 * * *' # nightly, 02:00 IST
+  workflow_dispatch: # manual run with options
     inputs:
       env:
         description: 'Environment'
@@ -42,7 +42,9 @@ jobs:
           cache: maven
 
       - name: Install Playwright browsers
-        run: mvn -B exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install --with-deps"
+        run: |
+          mvn -B test-compile
+          mvn -B exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps ${{ github.event.inputs.browser || 'chromium' }}"
 
       - name: Run tests
         run: >
